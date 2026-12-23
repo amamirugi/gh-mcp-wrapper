@@ -11,7 +11,8 @@ GitHub OAuth App을 그대로 꽂으면 이 디스커버리 흐름을 못 맞춰
 
 이 래퍼는 앞단에서 claude.ai가 요구하는 OAuth를 충족하고(게이트는 비밀번호 하나),
 통과하면 네 GitHub PAT를 달아서 공식 GitHub MCP(`api.githubcopilot.com/mcp/`)로
-프록시한다. 공식 서버의 전체 툴셋(레포·이슈·PR·Actions·gist 읽기/쓰기)을 그대로 쓴다.
+프록시한다. 공식 서버의 툴셋(레포·이슈·PR·Actions·gist 읽기/쓰기)을 쓴다. `push_files`만 목록에서
+숨긴다. 한글이 다른 음절로 저장되는 문제 때문이며, 대신 파일마다 커밋이 하나씩 생긴다.
 
 상태 저장은 서명된 토큰(HMAC-SHA256)으로 처리 → DB·외부 서비스 불필요.
 
