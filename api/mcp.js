@@ -2,7 +2,7 @@ export const config = { runtime: 'edge' };
 import { verify } from '../lib/token.js';
 import { getBaseUrl, cors } from '../lib/base.js';
 import { tokenVersion } from '../lib/oauth.js';
-import { addToolHints, isToolsList } from '../lib/tool-hints.js';
+import { editToolsList, isToolsList } from '../lib/tools-list.js';
 
 const GITHUB_MCP = 'https://api.githubcopilot.com/mcp/';
 
@@ -59,7 +59,7 @@ export default async function handler(request) {
     // Only tools/list is buffered and edited; everything else streams through.
     body =
       upstream.ok && init.body && isToolsList(init.body)
-        ? addToolHints(await upstream.text(), upstream.headers.get('content-type'))
+        ? editToolsList(await upstream.text(), upstream.headers.get('content-type'))
         : upstream.body;
   } catch (e) {
     return new Response(JSON.stringify({ error: 'upstream_unreachable', detail: String(e) }), {
