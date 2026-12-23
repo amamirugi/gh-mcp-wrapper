@@ -37,6 +37,6 @@ claude.ai 커스텀 커넥터용 GitHub MCP OAuth 래퍼(Vercel Edge). 프로젝
 
 ## 이어받을 다음 작업
 
-- `sanctum`의 `prompt/source/platform-modules.md`에서 "GitHub MCP 텍스트 인자" 절을 제거한다(#9 확인 완료로 조건 충족, 지침 문서라 태현 승인 필요).
+- `sanctum`의 "GitHub MCP 텍스트 인자" 절 제거가 main에 반영됐는지 확인한다(#9 확인 완료로 제거 조건 충족). 2026-12-23 기준 `claude/eager-galileo-i114lp` 브랜치의 `prompt/source/platform-modules.md` v0.19에서 제거됐고 main은 v0.18이다.
 - preview 배포에는 비밀값이 없어 인증 흐름이 동작하지 않는다. preview에서 검증해야 하면 그때만 범위를 넓힌다.
 - 그 밖에는 없음. 연결이 끊기면 claude.ai 커넥터를 다시 연결한다. 비밀번호를 10회 넘게 틀리면 1분 안에 풀린다.
